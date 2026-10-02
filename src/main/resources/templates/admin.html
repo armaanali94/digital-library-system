@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Digital Library System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                    radial-gradient(circle at 8% 15%, rgba(220, 38, 38, 0.14), transparent 25%),
+                    radial-gradient(circle at 92% 20%, rgba(37, 99, 235, 0.15), transparent 28%),
+                    radial-gradient(circle at 55% 95%, rgba(124, 58, 237, 0.12), transparent 30%),
+                    linear-gradient(135deg, #f1f5f9, #eef2ff, #f8fafc);
+            color: #172033;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-area {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.22;
+        }
+
+        .glow-one {
+            width: 300px;
+            height: 300px;
+            background: #ef4444;
+            top: 100px;
+            left: -90px;
+        }
+
+        .glow-two {
+            width: 350px;
+            height: 350px;
+            background: #2563eb;
+            right: -100px;
+            top: 280px;
+        }
+
+        .glow-three {
+            width: 280px;
+            height: 280px;
+            background: #7c3aed;
+            left: 35%;
+            bottom: -100px;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 90px;
+            color: rgba(30, 41, 59, 0.045);
+        }
+
+        .icon-one {
+            top: 24%;
+            left: 5%;
+            transform: rotate(-14deg);
+        }
+
+        .icon-two {
+            top: 58%;
+            right: 5%;
+            transform: rotate(12deg);
+        }
+
+        .icon-three {
+            bottom: 8%;
+            left: 12%;
+            transform: rotate(-8deg);
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-navbar {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 14px 0;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: 700;
+            font-size: 23px;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: white;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 7px;
+        }
+
+        .admin-name {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #111827, #1e293b, #312e81);
+            color: white;
+            padding: 48px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-header::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -120px;
+            right: 10%;
+        }
+
+        .dashboard-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.12);
+            bottom: -90px;
+            left: 5%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 28px;
+        }
+
+        .dashboard-title h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .dashboard-subtitle {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .main-container {
+            margin-top: -45px;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stats-row {
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(15, 23, 42, 0.12);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .stat-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .stat-purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .stat-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 3px;
+        }
+
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(15px);
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.09);
+            height: 100%;
+        }
+
+        .panel-header {
+            padding: 18px 20px;
+            color: white;
+            font-weight: 700;
+            font-size: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+        }
+
+        .resources-header {
+            background: linear-gradient(135deg, #111827, #334155);
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 46px;
+            border-radius: 11px;
+            border: 1px solid #dbe2ea;
+            box-shadow: none;
+        }
+
+        textarea.form-control {
+            min-height: 105px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.16rem rgba(79, 70, 229, 0.13);
+        }
+
+        .submit-button {
+            min-height: 48px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            font-weight: 600;
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(135deg, #1d4ed8, #4338ca);
+        }
+
+        .cancel-button {
+            min-height: 46px;
+            border-radius: 12px;
+        }
+
+        .refresh-button {
+            border-radius: 10px;
+        }
+
+        .table-responsive {
+            border-radius: 14px;
+            overflow-x: auto;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 14px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 14px 10px;
+            vertical-align: middle;
+            color: #334155;
+            border-color: #edf2f7;
+        }
+
+        .table tbody tr {
+            transition: 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .edit-button,
+        .delete-button {
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 10px;
+        }
+
+        .edit-button {
+            background: #fbbf24;
+            color: #422006;
+        }
+
+        .edit-button:hover {
+            background: #f59e0b;
+        }
+
+        .delete-button {
+            background: #ef4444;
+            color: white;
+        }
+
+        .delete-button:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .action-buttons {
+            white-space: nowrap;
+        }
+
+        .empty-message {
+            padding: 35px !important;
+            color: #94a3b8 !important;
+            text-align: center;
+        }
+
+        .alert {
+            border-radius: 12px;
+        }
+
+        .nav-button {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 991px) {
+            .dashboard-header {
+                padding: 38px 0 70px;
+            }
+
+            .dashboard-title h1 {
+                font-size: 28px;
+            }
+
+            .main-container {
+                margin-top: -35px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .dashboard-title {
+                align-items: flex-start;
+            }
+
+            .dashboard-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 23px;
+            }
+
+            .admin-name {
+                display: none;
+            }
+
+            .panel-body {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+    if (
+        sessionStorage.getItem("loggedIn") !== "true" ||
+        sessionStorage.getItem("userRole") !== "admin"
+    ) {
+        window.location.href = "/admin-login.html";
+    }
+</script>
+
+<div class="background-area">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+
+    <div class="floating-icon icon-one">
+        <i class="bi bi-book"></i>
+    </div>
+
+    <div class="floating-icon icon-two">
+        <i class="bi bi-journals"></i>
+    </div>
+
+    <div class="floating-icon icon-three">
+        <i class="bi bi-database"></i>
+    </div>
+</div>
+
+<div class="page-content">
+
+    <nav class="top-navbar">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand" href="/index.html">
+                <i class="bi bi-book-half me-1"></i>
+                Digital Library
+                <span class="admin-badge">
+                    Admin
+                </span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+
+                <span class="admin-name">
+                    <i class="bi bi-person-circle me-1"></i>
+                    <span id="adminName"></span>
+                </span>
+
+                <a href="/index.html" class="btn btn-outline-light btn-sm nav-button">
+                    <i class="bi bi-house"></i>
+                    Home
+                </a>
+
+                <button id="logoutButton" class="btn btn-danger btn-sm nav-button">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard-header">
+
+        <div class="container header-content">
+
+            <div class="dashboard-title">
+
+                <div class="dashboard-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+
+                <div>
+
+                    <h1>
+                        Admin Dashboard
+                    </h1>
+
+                    <div class="dashboard-subtitle">
+                        Welcome,
+                        <strong id="welcomeAdminName"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="dashboard-subtitle mb-0 mt-3">
+                Manage and maintain your Digital Library resources from one place.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="container main-container">
+
+        <div class="row g-3 stats-row">
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-blue">
+                        <i class="bi bi-collection"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Total Resources
+                    </div>
+
+                    <div class="stat-value" id="totalResources">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-purple">
+                        <i class="bi bi-grid"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Categories
+                    </div>
+
+                    <div class="stat-value" id="totalCategories">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-red">
+                        <i class="bi bi-person-lines-fill"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Authors
+                    </div>
+
+                    <div class="stat-value" id="totalAuthors">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <div class="admin-panel">
+
+                    <div class="panel-header form-header">
+
+                        <span>
+                            <i class="bi bi-plus-circle me-1"></i>
+
+                            <span id="formTitle">
+                                Add New Resource
+                            </span>
+                        </span>
+
+                        <i class="bi bi-book"></i>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div id="formMessage" class="alert d-none"></div>
+
+                        <form id="resourceForm">
+
+                            <div class="mb-3">
+
+                                <label for="title" class="form-label">
+                                    Title
+                                </label>
+
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="title"
+                                        placeholder="Enter resource title"
+                                        required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="description" class="form-label">
+                                    Description
+                                </label>
+
+                                <textarea
+                                        class="form-control"
+                                        id="description"
+                                        rows="3"
+                                        placeholder="Enter short description">
+                                </textarea>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="resourceType" class="form-label">
+                                    Resource Type
+                                </label>
+
+                                <select
+                                        class="form-select"
+                                        id="resourceType"
+                                        required>
+
+                                    <option value="">
+                                        -- Select type --
+                                    </option>
+
+                                    <option value="E-Book">
+                                        E-Book
+                                    </option>
+
+                                    <option value="PDF">
+                                        PDF
+                                    </option>
+
+                                    <option value="Notes">
+                                        Notes
+                                    </option>
+
+                                    <option value="Journal">
+                                        Journal
+                                    </option>
+
+                                    <option value="Question Paper">
+                                        Question Paper
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="price" class="form-label">
+                                        Price (₹)
+                                    </label>
+
+                                    <input
+                                            type="number"
+                                            step="0.01"
+                                            min="0"
+                                            class="form-control"
+                                            id="price">
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="publishDate" class="form-label">
+                                        Publish Date
+                                    </label>
+
+                                    <input
+                                            type="date"
+                                            class="form-control"
+                                            id="publishDate">
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="pdfFile" class="form-label">
+                                    Resource PDF File
+                                </label>
+
+                                <input
+                                        type="file"
+                                        class="form-control"
+                                        id="pdfFile"
+                                        accept="application/pdf">
+
+                                <input
+                                        type="hidden"
+                                        id="fileUrl">
+
+                                <div
+                                        id="currentFileText"
+                                        class="form-text text-success mt-1">
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="categorySelect" class="form-label">
+                                    Category
+                                </label>
+
+                                <select
+                                        class="form-select"
+                                        id="categorySelect"
+                                        required>
+
+                                    <option value="">
+                                        Loading categories...
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="authorSelect" class="form-label">
+                                    Author
+                                </label>
+
+                                <select
+                                        class="form-select"
+                                        id="authorSelect"
+                                        required>
+
+                                    <option value="">
+                                        Loading authors...
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <button
+                                    type="submit"
+                                    class="btn btn-primary w-100 submit-button"
+                                    id="submitButton">
+
+                                <i class="bi bi-plus-circle"></i>
+                                Add Resource
+
+                            </button>
+
+                            <button
+                                    type="button"
+                                    class="btn btn-secondary w-100 mt-2 d-none cancel-button"
+                                    id="cancelEditButton">
+
+                                <i class="bi bi-x-circle"></i>
+                                Cancel Edit
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="admin-panel">
+
+                    <div class="panel-header resources-header">
+
+                        <span>
+                            <i class="bi bi-collection me-1"></i>
+                            Library Resources
+                        </span>
+
+                        <button
+                                class="btn btn-outline-light btn-sm refresh-button"
+                                type="button"
+                                id="refreshButton">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Refresh
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle">
+
+                                <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>Author</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                                </thead>
+
+                                <tbody id="resourcesTableBody">
+
+                                <tr>
+
+                                    <td colspan="7" class="empty-message">
+                                        Loading resources...
+                                    </td>
+
+                                </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let editingResourceId = null;
+
+    function showMessage(message, type) {
+        const messageBox =
+            document.getElementById("formMessage");
+
+        messageBox.className =
+            "alert alert-" + type;
+
+        messageBox.textContent =
+            message;
+
+        messageBox.classList.remove(
+            "d-none"
+        );
+    }
+
+    function hideMessage() {
+        const messageBox =
+            document.getElementById("formMessage");
+
+        messageBox.classList.add(
+            "d-none"
+        );
+
+        messageBox.textContent =
+            "";
+    }
+
+    function loadCategories() {
+        return fetch("/api/categories/all")
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Failed to load categories"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(function (categories) {
+
+                const select =
+                    document.getElementById(
+                        "categorySelect"
+                    );
+
+                select.innerHTML =
+                    '<option value="">-- Select category --</option>';
+
+                for (
+                    let i = 0;
+                    i < categories.length;
+                    i++
+                ) {
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        categories[i].id;
+
+                    option.textContent =
+                        categories[i].name;
+
+                    select.appendChild(
+                        option
+                    );
+                }
+
+                document.getElementById(
+                    "totalCategories"
+                ).textContent =
+                    categories.length;
+            });
+    }
+
+    function loadAuthors() {
+        return fetch("/api/authors/all")
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Failed to load authors"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(function (authors) {
+
+                const select =
+                    document.getElementById(
+                        "authorSelect"
+                    );
+
+                select.innerHTML =
+                    '<option value="">-- Select author --</option>';
+
+                for (
+                    let i = 0;
+                    i < authors.length;
+                    i++
+                ) {
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        authors[i].id;
+
+                    option.textContent =
+                        authors[i].name;
+
+                    select.appendChild(
+                        option
+                    );
+                }
+
+                document.getElementById(
+                    "totalAuthors"
+                ).textContent =
+                    authors.length;
+            });
+    }
+
+    function loadResources() {
+        fetch("/api/resources/all")
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Failed to load resources"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(function (resources) {
+
+                document.getElementById(
+                    "totalResources"
+                ).textContent =
+                    resources.length;
+
+                const tbody =
+                    document.getElementById(
+                        "resourcesTableBody"
+                    );
+
+                tbody.innerHTML =
+                    "";
+
+                if (
+                    resources.length === 0
+                ) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td
+                                colspan="7"
+                                class="empty-message">
+
+                                No resources available.
+
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                for (
+                    let i = 0;
+                    i < resources.length;
+                    i++
+                ) {
+                    const resource =
+                        resources[i];
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+                    let categoryName =
+                        "-";
+
+                    let authorName =
+                        "-";
+
+                    let price =
+                        "-";
+
+                    if (resource.category) {
+                        categoryName =
+                            resource.category.name;
+                    }
+
+                    if (resource.author) {
+                        authorName =
+                            resource.author.name;
+                    }
+
+                    if (
+                        resource.price !== null &&
+                        resource.price !== undefined
+                    ) {
+                        price =
+                            resource.price;
+                    }
+
+                    row.innerHTML = `
+                        <td>${resource.id}</td>
+
+                        <td>
+                            <strong>
+                                ${resource.title || "-"}
+                            </strong>
+                        </td>
+
+                        <td>
+                            ${resource.resourceType || "-"}
+                        </td>
+
+                        <td>
+                            ${categoryName}
+                        </td>
+
+                        <td>
+                            ${authorName}
+                        </td>
+
+                        <td>
+                            ₹${price}
+                        </td>
+
+                        <td class="action-buttons">
+
+                            <button
+                                type="button"
+                                class="edit-button me-1"
+                                data-id="${resource.id}">
+
+                                <i class="bi bi-pencil"></i>
+                                Edit
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="delete-button"
+                                data-id="${resource.id}">
+
+                                <i class="bi bi-trash"></i>
+                                Delete
+
+                            </button>
+
+                        </td>
+                    `;
+
+                    tbody.appendChild(
+                        row
+                    );
+                }
+
+                const editButtons =
+                    document.querySelectorAll(
+                        ".edit-button"
+                    );
+
+                for (
+                    let i = 0;
+                    i < editButtons.length;
+                    i++
+                ) {
+                    editButtons[i]
+                        .addEventListener(
+                            "click",
+                            function () {
+
+                                editResource(
+                                    this.getAttribute(
+                                        "data-id"
+                                    )
+                                );
+                            }
+                        );
+                }
+
+                const deleteButtons =
+                    document.querySelectorAll(
+                        ".delete-button"
+                    );
+
+                for (
+                    let i = 0;
+                    i < deleteButtons.length;
+                    i++
+                ) {
+                    deleteButtons[i]
+                        .addEventListener(
+                            "click",
+                            function () {
+
+                                deleteResource(
+                                    this.getAttribute(
+                                        "data-id"
+                                    )
+                                );
+                            }
+                        );
+                }
+            })
+            .catch(function () {
+
+                const tbody =
+                    document.getElementById(
+                        "resourcesTableBody"
+                    );
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td
+                            colspan="7"
+                            class="text-center text-danger py-4">
+
+                            Failed to load resources.
+
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+
+    function editResource(id) {
+        fetch("/api/resources/" + id)
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Resource not found"
+                    );
+                }
+
+                return response.json();
+            })
+            .then(function (resource) {
+
+                editingResourceId =
+                    resource.id;
+
+                document.getElementById(
+                    "title"
+                ).value =
+                    resource.title || "";
+
+                document.getElementById(
+                    "description"
+                ).value =
+                    resource.description || "";
+
+                document.getElementById(
+                    "resourceType"
+                ).value =
+                    resource.resourceType || "";
+
+                document.getElementById(
+                    "price"
+                ).value =
+                    resource.price !== null
+                        ? resource.price
+                        : "";
+
+                document.getElementById(
+                    "publishDate"
+                ).value =
+                    resource.publishDate || "";
+
+                document.getElementById(
+                    "fileUrl"
+                ).value =
+                    resource.fileUrl || "";
+
+                document.getElementById(
+                    "pdfFile"
+                ).value =
+                    "";
+
+                if (resource.fileUrl) {
+                    document.getElementById(
+                        "currentFileText"
+                    ).textContent =
+                        "Current PDF file is available";
+                } else {
+                    document.getElementById(
+                        "currentFileText"
+                    ).textContent =
+                        "";
+                }
+
+                document.getElementById(
+                    "categorySelect"
+                ).value =
+                    resource.category
+                        ? resource.category.id
+                        : "";
+
+                document.getElementById(
+                    "authorSelect"
+                ).value =
+                    resource.author
+                        ? resource.author.id
+                        : "";
+
+                document.getElementById(
+                    "formTitle"
+                ).textContent =
+                    "Edit Resource";
+
+                document.getElementById(
+                    "submitButton"
+                ).innerHTML =
+                    '<i class="bi bi-check-circle"></i> Update Resource';
+
+                document.getElementById(
+                    "cancelEditButton"
+                ).classList.remove(
+                    "d-none"
+                );
+
+                hideMessage();
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            })
+            .catch(function () {
+
+                showMessage(
+                    "Failed to load resource details.",
+                    "danger"
+                );
+            });
+    }
+
+    function resetForm() {
+        editingResourceId =
+            null;
+
+        document.getElementById(
+            "resourceForm"
+        ).reset();
+
+        document.getElementById(
+            "pdfFile"
+        ).value =
+            "";
+
+        document.getElementById(
+            "fileUrl"
+        ).value =
+            "";
+
+        document.getElementById(
+            "currentFileText"
+        ).textContent =
+            "";
+
+        document.getElementById(
+            "formTitle"
+        ).textContent =
+            "Add New Resource";
+
+        document.getElementById(
+            "submitButton"
+        ).innerHTML =
+            '<i class="bi bi-plus-circle"></i> Add Resource';
+
+        document.getElementById(
+            "cancelEditButton"
+        ).classList.add(
+            "d-none"
+        );
+    }
+
+    function saveResource() {
+        const fileInput =
+            document.getElementById(
+                "pdfFile"
+            );
+
+        const file =
+            fileInput.files[0];
+
+        const submitButton =
+            document.getElementById(
+                "submitButton"
+            );
+
+        submitButton.disabled =
+            true;
+
+        submitButton.innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Saving...';
+
+        if (file) {
+            const formData =
+                new FormData();
+
+            formData.append(
+                "file",
+                file
+            );
+
+            fetch(
+                "/api/resources/upload",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            )
+                .then(function (response) {
+
+                    if (!response.ok) {
+                        throw new Error(
+                            "File upload failed"
+                        );
+                    }
+
+                    return response.json();
+                })
+                .then(function (data) {
+
+                    document.getElementById(
+                        "fileUrl"
+                    ).value =
+                        data.fileUrl;
+
+                    submitResourceData();
+                })
+                .catch(function () {
+
+                    submitButton.disabled =
+                        false;
+
+                    submitButton.innerHTML =
+                        '<i class="bi bi-plus-circle"></i> Add Resource';
+
+                    showMessage(
+                        "Failed to upload PDF. Please try again.",
+                        "danger"
+                    );
+                });
+
+        } else {
+            submitResourceData();
+        }
+    }
+
+    function submitResourceData() {
+        const resourceData = {
+
+            title:
+            document.getElementById(
+                "title"
+            ).value,
+
+            description:
+            document.getElementById(
+                "description"
+            ).value,
+
+            resourceType:
+            document.getElementById(
+                "resourceType"
+            ).value,
+
+            price:
+            document.getElementById(
+                "price"
+            ).value,
+
+            publishDate:
+            document.getElementById(
+                "publishDate"
+            ).value,
+
+            fileUrl:
+            document.getElementById(
+                "fileUrl"
+            ).value,
+
+            category: {
+                id:
+                document.getElementById(
+                    "categorySelect"
+                ).value
+            },
+
+            author: {
+                id:
+                document.getElementById(
+                    "authorSelect"
+                ).value
+            }
+        };
+
+        let url;
+        let method;
+
+        if (
+            editingResourceId === null
+        ) {
+            url =
+                "/api/resources/add";
+
+            method =
+                "POST";
+        } else {
+            url =
+                "/api/resources/update/" +
+                editingResourceId;
+
+            method =
+                "PUT";
+        }
+
+        fetch(url, {
+
+            method: method,
+
+            headers: {
+                "Content-Type":
+                    "application/json"
+            },
+
+            body:
+                JSON.stringify(
+                    resourceData
+                )
+
+        })
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Server returned " +
+                        response.status
+                    );
+                }
+
+                return response.json();
+            })
+            .then(function (data) {
+
+                document.getElementById(
+                    "submitButton"
+                ).disabled =
+                    false;
+
+                if (
+                    editingResourceId === null
+                ) {
+                    showMessage(
+                        "Resource added successfully.",
+                        "success"
+                    );
+                } else {
+                    showMessage(
+                        "Resource updated successfully.",
+                        "success"
+                    );
+                }
+
+                resetForm();
+                loadResources();
+            })
+            .catch(function () {
+
+                document.getElementById(
+                    "submitButton"
+                ).disabled =
+                    false;
+
+                document.getElementById(
+                    "submitButton"
+                ).innerHTML =
+                    '<i class="bi bi-plus-circle"></i> Add Resource';
+
+                showMessage(
+                    "Failed to save resource. Check the backend.",
+                    "danger"
+                );
+            });
+    }
+
+    function deleteResource(id) {
+        const confirmed =
+            confirm(
+                "Are you sure you want to delete resource ID " +
+                id +
+                "?"
+            );
+
+        if (!confirmed) {
+            return;
+        }
+
+        fetch(
+            "/api/resources/delete/" +
+            id,
+            {
+                method: "DELETE"
+            }
+        )
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Server returned " +
+                        response.status
+                    );
+                }
+
+                return response.json();
+            })
+            .then(function (data) {
+
+                if (data.success) {
+                    showMessage(
+                        "Resource deleted successfully.",
+                        "success"
+                    );
+
+                    loadResources();
+                } else {
+                    showMessage(
+                        data.message ||
+                        "Resource could not be deleted.",
+                        "danger"
+                    );
+                }
+            })
+            .catch(function () {
+
+                showMessage(
+                    "Failed to delete resource. Check the backend.",
+                    "danger"
+                );
+            });
+    }
+
+    document
+        .getElementById(
+            "resourceForm"
+        )
+        .addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+                saveResource();
+            }
+        );
+
+    document
+        .getElementById(
+            "cancelEditButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                resetForm();
+                hideMessage();
+            }
+        );
+
+    document
+        .getElementById(
+            "refreshButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                loadResources();
+            }
+        );
+
+    document
+        .getElementById(
+            "logoutButton"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                sessionStorage.clear();
+
+                window.location.href =
+                    "/index.html";
+            }
+        );
+
+    const adminName =
+        sessionStorage.getItem(
+            "userName"
+        ) || "Admin";
+
+    document.getElementById(
+        "adminName"
+    ).textContent =
+        adminName;
+
+    document.getElementById(
+        "welcomeAdminName"
+    ).textContent =
+        adminName;
+
+    Promise.all([
+        loadCategories(),
+        loadAuthors()
+    ])
+        .then(function () {
+            loadResources();
+        })
+        .catch(function () {
+
+            showMessage(
+                "Failed to load categories or authors.",
+                "danger"
+            );
+        });
+</script>
+
+</body>
+
+</html>

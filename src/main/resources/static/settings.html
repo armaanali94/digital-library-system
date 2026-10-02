@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - Digital Library System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                    radial-gradient(circle at 8% 15%, rgba(220, 38, 38, 0.14), transparent 25%),
+                    radial-gradient(circle at 92% 20%, rgba(37, 99, 235, 0.15), transparent 28%),
+                    radial-gradient(circle at 55% 95%, rgba(124, 58, 237, 0.12), transparent 30%),
+                    linear-gradient(135deg, #f1f5f9, #eef2ff, #f8fafc);
+            color: #172033;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-area {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.22;
+        }
+
+        .glow-one {
+            width: 300px;
+            height: 300px;
+            background: #ef4444;
+            top: 100px;
+            left: -90px;
+        }
+
+        .glow-two {
+            width: 350px;
+            height: 350px;
+            background: #2563eb;
+            right: -100px;
+            top: 280px;
+        }
+
+        .glow-three {
+            width: 280px;
+            height: 280px;
+            background: #7c3aed;
+            left: 35%;
+            bottom: -100px;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 90px;
+            color: rgba(30, 41, 59, 0.045);
+        }
+
+        .icon-one {
+            top: 25%;
+            left: 6%;
+            transform: rotate(-15deg);
+        }
+
+        .icon-two {
+            top: 58%;
+            right: 6%;
+            transform: rotate(12deg);
+        }
+
+        .icon-three {
+            bottom: 9%;
+            left: 15%;
+            transform: rotate(-8deg);
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-navbar {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 14px 0;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: 700;
+            font-size: 23px;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: white;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 7px;
+        }
+
+        .nav-button {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #111827, #1e293b, #312e81);
+            color: white;
+            padding: 48px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -120px;
+            right: 10%;
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.12);
+            bottom: -90px;
+            left: 5%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 28px;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            color: #cbd5e1;
+            margin-top: 8px;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 3;
+            margin-top: -45px;
+            padding-bottom: 60px;
+        }
+
+        .settings-panel {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(15px);
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.09);
+            height: 100%;
+        }
+
+        .panel-header {
+            padding: 18px 20px;
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+        }
+
+        .library-header {
+            background: linear-gradient(135deg, #111827, #334155);
+        }
+
+        .panel-body {
+            padding: 25px;
+        }
+
+        .profile-area {
+            text-align: center;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 22px;
+        }
+
+        .admin-avatar {
+            width: 82px;
+            height: 82px;
+            margin: auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+        }
+
+        .profile-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .profile-role {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            min-height: 48px;
+            border-radius: 11px;
+            border: 1px solid #dbe2ea;
+            box-shadow: none;
+            padding: 11px 14px;
+        }
+
+        .form-control:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.16rem rgba(79, 70, 229, 0.13);
+        }
+
+        .form-control[readonly] {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .input-icon-box {
+            position: relative;
+        }
+
+        .input-icon-box i {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #64748b;
+            z-index: 2;
+        }
+
+        .input-icon-box input {
+            padding-left: 42px;
+        }
+
+        .save-button {
+            min-height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .save-button:hover {
+            background: linear-gradient(135deg, #1d4ed8, #4338ca);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+        }
+
+        .setting-note {
+            margin-top: 18px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .alert {
+            border-radius: 13px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        @media (max-width: 767px) {
+            .header-title h1 {
+                font-size: 28px;
+            }
+
+            .header-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 23px;
+            }
+
+            .main-container {
+                margin-top: -35px;
+            }
+
+            .panel-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+    if (
+        sessionStorage.getItem("loggedIn") !== "true" ||
+        sessionStorage.getItem("userRole") !== "admin"
+    ) {
+        window.location.href = "/admin-login.html";
+    }
+</script>
+
+<div class="background-area">
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+
+    <div class="floating-icon icon-one">
+        <i class="bi bi-gear"></i>
+    </div>
+
+    <div class="floating-icon icon-two">
+        <i class="bi bi-book"></i>
+    </div>
+
+    <div class="floating-icon icon-three">
+        <i class="bi bi-sliders"></i>
+    </div>
+
+</div>
+
+<div class="page-content">
+
+    <nav class="top-navbar">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand" href="/index.html">
+
+                <i class="bi bi-book-half me-1"></i>
+                Digital Library
+
+                <span class="admin-badge">
+                    Admin
+                </span>
+
+            </a>
+
+            <div class="d-flex gap-2">
+
+                <a href="/admin"
+                   class="btn btn-outline-light btn-sm nav-button">
+
+                    <i class="bi bi-collection"></i>
+                    Resources
+
+                </a>
+
+                <a href="/index.html"
+                   class="btn btn-outline-light btn-sm nav-button">
+
+                    <i class="bi bi-house"></i>
+                    Home
+
+                </a>
+
+                <button
+                        id="logoutButton"
+                        class="btn btn-danger btn-sm nav-button">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="page-header">
+
+        <div class="container header-content">
+
+            <div class="header-title">
+
+                <div class="header-icon">
+                    <i class="bi bi-gear"></i>
+                </div>
+
+                <div>
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <div class="header-subtitle">
+                        Digital Library administration
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="header-subtitle mb-0 mt-3">
+                Manage administrator information and library preferences.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="container main-container">
+
+        <div id="message" class="alert d-none"></div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <div class="settings-panel">
+
+                    <div class="panel-header admin-header">
+
+                        <span>
+                            <i class="bi bi-person-circle me-1"></i>
+                            Admin Information
+                        </span>
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="profile-area">
+
+                            <div
+                                    class="admin-avatar"
+                                    id="adminAvatar">
+
+                                A
+
+                            </div>
+
+                            <div
+                                    class="profile-title"
+                                    id="adminDisplayName">
+
+                                Admin
+
+                            </div>
+
+                            <div class="profile-role">
+                                System Administrator
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Admin Name
+                            </label>
+
+                            <div class="input-icon-box">
+
+                                <i class="bi bi-person"></i>
+
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="adminName"
+                                        readonly>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-0">
+
+                            <label class="form-label">
+                                Admin Email
+                            </label>
+
+                            <div class="input-icon-box">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="adminEmail"
+                                        readonly>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="settings-panel">
+
+                    <div class="panel-header library-header">
+
+                        <span>
+                            <i class="bi bi-building me-1"></i>
+                            Library Settings
+                        </span>
+
+                        <i class="bi bi-sliders"></i>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="mb-4">
+
+                            <label
+                                    for="libraryName"
+                                    class="form-label">
+
+                                Library Name
+
+                            </label>
+
+                            <div class="input-icon-box">
+
+                                <i class="bi bi-book-half"></i>
+
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="libraryName"
+                                        placeholder="Enter library name">
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label
+                                    for="libraryDescription"
+                                    class="form-label">
+
+                                Library Description
+
+                            </label>
+
+                            <textarea
+                                    class="form-control"
+                                    id="libraryDescription"
+                                    rows="4"
+                                    placeholder="Enter library description">
+                            </textarea>
+
+                        </div>
+
+                        <button
+                                id="saveButton"
+                                class="btn save-button w-100">
+
+                            <i class="bi bi-save me-1"></i>
+                            Save Settings
+
+                        </button>
+
+                        <div class="setting-note">
+
+                            <i class="bi bi-info-circle me-1"></i>
+                            These settings are saved for this browser and used as library preferences.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const adminName =
+        sessionStorage.getItem("userName") || "Admin";
+
+    const adminEmail =
+        sessionStorage.getItem("userEmail") || "Not available";
+
+    document.getElementById(
+        "adminName"
+    ).value =
+        adminName;
+
+    document.getElementById(
+        "adminEmail"
+    ).value =
+        adminEmail;
+
+    document.getElementById(
+        "adminDisplayName"
+    ).textContent =
+        adminName;
+
+    let initials = "";
+
+    const nameParts =
+        adminName.split(" ");
+
+    for (
+        let i = 0;
+        i < nameParts.length;
+        i++
+    ) {
+        if (
+            nameParts[i].length > 0
+        ) {
+            initials +=
+                nameParts[i].charAt(0);
+        }
+    }
+
+    initials =
+        initials
+            .substring(0, 2)
+            .toUpperCase();
+
+    if (
+        initials === ""
+    ) {
+        initials = "A";
+    }
+
+    document.getElementById(
+        "adminAvatar"
+    ).textContent =
+        initials;
+
+    document.getElementById(
+        "libraryName"
+    ).value =
+        localStorage.getItem(
+            "libraryName"
+        ) ||
+        "Digital Library System";
+
+    document.getElementById(
+        "libraryDescription"
+    ).value =
+        localStorage.getItem(
+            "libraryDescription"
+        ) ||
+        "Manage and access digital learning resources easily.";
+
+    document.getElementById(
+        "saveButton"
+    ).addEventListener(
+        "click",
+        function () {
+
+            const libraryName =
+                document.getElementById(
+                    "libraryName"
+                ).value;
+
+            const libraryDescription =
+                document.getElementById(
+                    "libraryDescription"
+                ).value;
+
+            localStorage.setItem(
+                "libraryName",
+                libraryName
+            );
+
+            localStorage.setItem(
+                "libraryDescription",
+                libraryDescription
+            );
+
+            const message =
+                document.getElementById(
+                    "message"
+                );
+
+            message.className =
+                "alert alert-success";
+
+            message.innerHTML =
+                '<i class="bi bi-check-circle-fill me-2"></i>Settings saved successfully.';
+
+            message.classList.remove(
+                "d-none"
+            );
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    );
+
+    document.getElementById(
+        "logoutButton"
+    ).addEventListener(
+        "click",
+        function () {
+
+            sessionStorage.clear();
+
+            window.location.href =
+                "/index.html";
+        }
+    );
+</script>
+
+</body>
+
+</html>
